@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concesionario Corporativo - Elegance Motors</title>
+    <style>
+        /* --- ESTILOS GLOBALES Y TIPOGRAFÍA --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- BARRA DE NAVEGACIÓN FIJA --- */
+        .barra-arriba {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #000000;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .menu li {
+            margin-left: 25px;
+        }
+
+        .menu a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .menu a:hover, .menu a.active {
+            color: #0056b3; /* Azul de acento */
+        }
+
+        /* --- SISTEMA DE SECCIONES (PÁGINAS) --- */
+        .page-section {
+            padding: 120px 10% 60px 10%;
+            min-height: 100vh;
+            width: 100%;
+            
+            /* Estado oculto por defecto */
+            display: none; 
+            opacity: 0;
+            transform: translateY(20px);
+            
+            /* Transición suave gestionada por CSS */
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        /* Clase activa: Controla la visibilidad y animación simultáneamente */
+        .page-section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- BANNER DE BIENVENIDA (INICIO) --- */
+        .banner {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #ffffff;
+            padding: 20px;
+            margin-bottom: 50px;
+        }
+
+        .banner h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+
+        .banner p {
+            font-size: 20px;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .btn-primario {
+            background-color: #0056b3;
+            color: #ffffff;
+            padding: 12px 30px;
+            border: none;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 16px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primario:hover {
+            background-color: #003d82;
+        }
+
+        /* --- SECCIONES COMUNES --- */
+        .titulo-seccion {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            border-bottom: 2px solid #000000;
+            padding-bottom: 10px;
+        }
+
+        /* --- CUADRÍCULA DE CATÁLOGO (GRID RESPONSIVO) --- */
+        .grid-catalogo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .tarjeta-auto {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .tarjeta-auto:hover {
+            transform: translateY(-5px);
+        }
+
+        .tarjeta-auto img {
+            width: 100%;
+            height: 220px; /* Tamaño mediano y armonioso */
+            object-fit: cover;
+        }
+
+        .info-auto {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .info-auto h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .info-auto p {
+            color: #555555;
+            margin-bottom: 15px;
+        }
+
+        /* --- DISEÑO DE LAS PÁGINAS SECUNDARIAS --- */
+        .mision-vision-container {
+            display: flex;
+            gap: 40px;
+            justify-content: space-between;
+        }
+
+        .bloque-corporativo {
+            flex: 1;
+            padding: 30px;
+            border: 1px solid #000000;
+            background-color: #ffffff;
+        }
+
+        .bloque-corporativo h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #0056b3;
+        }
+
+        .formulario-comentarios {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .formulario-comentarios input, .formulario-comentarios textarea {
+            width: 100%;
+            padding: 10px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 16px;
+            border: 1px solid #000000;
+        }
+
+        /* --- RESPONSIVIDAD (MEDIA QUERIES) --- */
+        @media (max-width: 768px) {
+            .barra-arriba {
+                flex-direction: column;
+                padding: 15px;
+            }
+            .menu {
+                margin-top: 15px;
+            }
+            .menu li {
+                margin: 0 10px;
+            }
+            .banner h1 {
+                font-size: 32px;
+            }
+            .mision-vision-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="barra-arriba">
+        <div class="logo">ELEGANCE MOTORS</div>
+        <ul class="menu">
+            <li><a onclick="navegar('inicio')" id="nav-inicio" class="active">Inicio</a></li>
+            <li><a onclick="navegar('modelos')" id="nav-modelos">Modelos de Auto</a></li>
+            <li><a onclick="navegar('mision')" id="nav-mision">Misión y Visión</a></li>
+            <li><a onclick="navegar('galeria')" id="nav-galeria">Galería</a></li>
+            <li><a onclick="navegar('comentarios')" id="nav-comentarios">Comentarios</a></li>
+        </ul>
+    </nav>
+
+    <section id="inicio" class="page-section active">
+        <div class="banner">
+            <h1>Definiendo el Estándar Automotriz</h1>
+            <p>Bienvenido al concesionario donde la sofisticación corporativa se encuentra con la ingeniería de vanguardia.</p>
+            <button class="btn-primario" onclick="navegar('modelos')">Ver Catálogo</button>
+        </div>
+
+        <h2 class="titulo-seccion">Catálogo Destacado</h2>
+        <div class="grid-catalogo">
+            <div class="tarjeta-auto">
+                <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=600&q=80" alt="Sedán Ejecutivo">
+                <div class="info-auto">
+                    <h3>Sedán Prestige</h3>
+                    <p>Confort absoluto para el entorno corporativo.</p>
+                    <button class="btn-primario">Detalles</button>
+                </div>
+            </div>
+            <div class="tarjeta-auto">
+                <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=80" alt="SUV Premium">
+                <div class="info-auto">
+                    <h3>SUV Apex</h3>
+                    <p>Potencia, espacio y control sin compromisos.</p>
+                    <button class="btn-primario">Detalles</button>
+                </div>
+            </div>
+            <div class="tarjeta-auto">
+                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80" alt="Deportivo Grand Tourer">
+                <div class="info-auto">
+                    <h3>GT Sport Luxe</h3>
+                    <p>Rendimiento puro con un diseño atemporal.</p>
+                    <button class="btn-primario">Detalles</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="modelos" class="page-section">
+        <h2 class="titulo-seccion">Todos Nuestros Modelos</h2>
+        <div class="grid-catalogo">
+            <div class="tarjeta-auto">
+                <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=600&q=80" alt="Auto Eléctrico">
+                <div class="info-auto">
+                    <h3>E-Vision Executive</h3>
+                    <p>Tecnología 100% eléctrica y sustentable.</p>
+                    <button class="btn-primario">Explorar</button>
+                </div>
+            </div>
+            <div class="tarjeta-auto">
+                <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=600&q=80" alt="Coupe Alemán">
+                <div class="info-auto">
+                    <h3>Coupe Avantgarde</h3>
+                    <p>Líneas agresivas con acabados de alta costura.</p>
+                    <button class="btn-primario">Explorar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mision" class="page-section">
+        <h2 class="titulo-seccion">Nuestra Filosofía</h2>
+        <div class="mision-vision-container">
+            <div class="bloque-corporativo">
+                <h3>Misión</h3>
+                <p>Proveer soluciones de movilidad de la más alta gama a nuestros clientes, garantizando una experiencia de compra exclusiva, transparente y respaldada por los más rigurosos estándares de calidad internacional.</p>
+            </div>
+            <div class="bloque-corporativo">
+                <h3>Visión</h3>
+                <p>Consolidarnos para el año 2030 como el grupo automotriz líder en el segmento premium, reconocidos por nuestra innovación digital, atención personalizada y compromiso con la transición energética.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria" class="page-section">
+        <h2 class="titulo-seccion">Galería de Detalles</h2>
+        <div class="grid-catalogo">
+            <div class="tarjeta-auto"><img src="https://images.unsplash.com/photo-1562591188-f2940e3030ce?auto=format&fit=crop&w=600&q=80" alt="Interior"></div>
+            <div class="tarjeta-auto"><img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=600&q=80" alt="Volante"></div>
+            <div class="tarjeta-auto"><img src="https://images.unsplash.com/photo-1542282088-fe8426682b8f?auto=format&fit=crop&w=600&q=80" alt="Faro"></div>
+        </div>
+    </section>
+
+    <section id="comentarios" class="page-section">
+        <h2 class="titulo-seccion">Opiniones de Nuestros Clientes</h2>
+        <form class="formulario-comentarios" onsubmit="event.preventDefault(); alert('Gracias por su comentario corporativo.');">
+            <input type="text" placeholder="Nombre Completo" required>
+            <input type="email" placeholder="Correo Electrónico" required>
+            <textarea rows="5" placeholder="Escriba aquí sus comentarios o consultas..." required></textarea>
+            <button type="submit" class="btn-primario">Enviar Comentario</button>
+        </form>
+    </section>
+
+    <script>
+        function navegar(idSeccion) {
+            // 1. Obtener todas las secciones de la página y todos los botones del menú
+            const secciones = document.querySelectorAll('.page-section');
+            const enlaces = document.querySelectorAll('.menu a');
+
+            // 2. Limpiar la clase 'active' de todos los enlaces del menú
+            enlaces.forEach(enlace => enlace.classList.remove('active'));
+
+            // 3. Ocultar inmediatamente todas las secciones removiendo la clase 'active'
+            secciones.forEach(seccion => {
+                seccion.classList.remove('active');
+            });
+
+            // 4. Mostrar la sección seleccionada añadiendo la clase 'active'
+            const seccionDestino = document.getElementById(idSeccion);
+            if (seccionDestino) {
+                seccionDestino.classList.add('active');
+            }
+
+            // 5. Resaltar en azul el botón correspondiente en el menú de navegación
+            const botonMenu = document.getElementById(`nav-${idSeccion}`);
+            if (botonMenu) {
+                botonMenu.classList.add('active');
+            }
+
+            // 6. Subir el scroll automáticamente a la parte superior de la pantalla
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
